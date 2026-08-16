@@ -1,5 +1,11 @@
 # @richie-router/react
 
+## 0.1.9
+
+### Patch Changes
+
+- e8e285a: Export `RouteApiMethods` so TypeScript can name inferred file-route API types when emitting declarations.
+
 ## 0.1.8
 
 ### Patch Changes

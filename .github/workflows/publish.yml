@@ -41,7 +41,28 @@ jobs:
         run: npm install -g npm@latest
       - run: npm -v
       - run: bun run build:packages
-      - run: npx changeset publish --access=public --registry=https://registry.npmjs.org/
+      - name: Publish unreleased packages
+        run: |
+          packages=(core react server tooling)
+          unpublished=false
+
+          for package in "${packages[@]}"; do
+            name=$(node -p "require('./packages/$package/package.json').name")
+            version=$(node -p "require('./packages/$package/package.json').version")
+
+            if npm view "$name@$version" version --registry=https://registry.npmjs.org/ >/dev/null 2>&1; then
+              echo "$name@$version is already published"
+            else
+              echo "$name@$version needs to be published"
+              unpublished=true
+            fi
+          done
+
+          if [[ "$unpublished" == "true" ]]; then
+            npx changeset publish --access=public --registry=https://registry.npmjs.org/
+          else
+            echo "All package versions are already published; skipping npm publish."
+          fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_CONFIG_PROVENANCE: true

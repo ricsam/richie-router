@@ -163,7 +163,7 @@ export interface TypedRouteMatch<
   search: TSearch;
 }
 
-interface RouteApiMethods<TRoute extends AnyRoute> {
+export interface RouteApiMethods<TRoute extends AnyRoute> {
   useParams(): ParamsOfRoute<TRoute>;
   useSearch(): SearchOfRoute<TRoute>;
   useNavigate(): NavigateFn;

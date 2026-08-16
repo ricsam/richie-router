@@ -1,0 +1,104 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Richie Router",
+  "description": "File-based, type-safe React routing for Bun and TypeScript.",
+  "colors": {
+    "primary": "#6757D9",
+    "light": "#9B8CF2",
+    "dark": "#4E3FB8"
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "favicon": "/logo/mark.svg",
+  "appearance": {
+    "default": "system"
+  },
+  "icons": {
+    "library": "lucide"
+  },
+  "styling": {
+    "eyebrows": "breadcrumbs",
+    "codeblocks": "system"
+  },
+  "navbar": {
+    "links": [
+      {
+        "type": "github",
+        "href": "https://github.com/ricsam/richie-router"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Get started",
+      "href": "/quickstart"
+    }
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Getting started",
+        "icon": "rocket",
+        "pages": [
+          "index",
+          "quickstart",
+          "content/creating-a-router",
+          "content/type-safety"
+        ]
+      },
+      {
+        "group": "Core concepts",
+        "icon": "route",
+        "pages": [
+          "content/outlets",
+          "content/path-params",
+          "content/search-params",
+          "content/navigation",
+          "content/link-options",
+          "content/custom-link"
+        ]
+      },
+      {
+        "group": "Routing features",
+        "icon": "blocks",
+        "pages": [
+          "content/preloading",
+          "content/authenticated-routes",
+          "content/navigation-blocking",
+          "content/not-found-errors",
+          "content/route-masking",
+          "content/scroll-restoration",
+          "content/custom-search-param-serialization"
+        ]
+      },
+      {
+        "group": "Reference",
+        "icon": "book-open",
+        "pages": [
+          "content/type-utilities",
+          "content/seo"
+        ]
+      }
+    ]
+  },
+  "search": {
+    "prompt": "Search Richie Router docs"
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "chatgpt",
+      "claude"
+    ]
+  },
+  "seo": {
+    "indexing": "navigable"
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/ricsam/richie-router"
+    }
+  }
+}

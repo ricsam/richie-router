@@ -4,7 +4,7 @@
 
 - Website: [docs.ricsam.dev/richie-router](https://docs.ricsam.dev/richie-router)
 - Packages: `@richie-router/core`, `@richie-router/react`, `@richie-router/server`, `@richie-router/tooling`
-- Apps: `demo/` exercises the router end to end, and `docs/` uses `@richie-router/` plus Richie RPC to browse the real markdown files in this repository
+- Apps: `demo/` exercises the router end to end, and `docs/` contains both a Mintlify site and the `@richie-router/` + Richie RPC docs browser
 
 ## Quick Start
 
@@ -14,9 +14,12 @@ bun run demo:generate
 bun run docs:generate
 bun run demo:start
 bun run docs:start
+bun run docs:mint:dev
 bun run typecheck
 bun run test
 ```
+
+`bun run docs:mint:dev` previews the Mintlify site configured by `docs/docs.json`. Use `bun run docs:mint:validate` and `bun run docs:mint:links` before publishing. For a Mintlify monorepo deployment, set the documentation path to `/docs`.
 
 `bun run test` regenerates the demo/docs routes, runs the Playwright browser suite, and then runs the TypeScript type-safety checks.
 

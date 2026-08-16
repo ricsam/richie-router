@@ -1,0 +1,136 @@
+---
+title: "Quickstart"
+description: "Install Richie Router and create a type-safe file-based React router."
+icon: "rocket"
+---
+
+This guide creates a client-rendered router with a root layout and an index page.
+
+## Prerequisites
+
+- Bun
+- React 19
+- TypeScript
+
+<Steps>
+  <Step title="Install the router packages">
+    Add the client runtime, shared schema helpers, route generator, and Zod.
+
+    ```bash
+    bun add @richie-router/core @richie-router/react @richie-router/tooling zod
+    ```
+
+    Add `@richie-router/server` when you need server head tags or SPA request helpers.
+  </Step>
+
+  <Step title="Define the shared router schema">
+    Create `shared/router-schema.ts`. Search schemas and server-head flags live here so both runtimes can consume them safely.
+
+    ```ts shared/router-schema.ts
+    import { defineRouterSchema } from '@richie-router/core';
+
+    export const routerSchema = defineRouterSchema({});
+    ```
+  </Step>
+
+  <Step title="Create the root layout">
+    Add `frontend/routes/__root.tsx`.
+
+    ```tsx frontend/routes/__root.tsx
+    import { Link, Outlet, createRootRoute } from '@richie-router/react';
+
+    export const Route = createRootRoute({
+      component: RootLayout,
+    });
+
+    function RootLayout() {
+      return (
+        <>
+          <nav>
+            <Link to="/">Home</Link>
+          </nav>
+          <main>
+            <Outlet />
+          </main>
+        </>
+      );
+    }
+    ```
+  </Step>
+
+  <Step title="Add an index route">
+    Add `frontend/routes/index.tsx`.
+
+    ```tsx frontend/routes/index.tsx
+    import { createFileRoute } from '@richie-router/react';
+
+    export const Route = createFileRoute('/')({
+      component: HomePage,
+    });
+
+    function HomePage() {
+      return <h1>Hello from Richie Router</h1>;
+    }
+    ```
+  </Step>
+
+  <Step title="Generate route artifacts">
+    Create a small generation script.
+
+    ```ts scripts/generate-routes.ts
+    import { generateRouteTree } from '@richie-router/tooling';
+
+    await generateRouteTree({
+      routesDir: './frontend/routes',
+      routerSchema: './shared/router-schema.ts',
+      output: './frontend/route-tree.gen.ts',
+      manifestOutput: './shared/route-manifest.gen.ts',
+      jsonOutput: './shared/spa-routes.gen.json',
+    });
+    ```
+
+    Run it whenever route files change:
+
+    ```bash
+    bun scripts/generate-routes.ts
+    ```
+  </Step>
+
+  <Step title="Create and register the router">
+    Create `frontend/router.tsx` and register its type for route-aware links and hooks.
+
+    ```tsx frontend/router.tsx
+    import { createRouter } from '@richie-router/react';
+    import { routeTree } from './route-tree.gen';
+
+    export const router = createRouter({
+      routeTree,
+      defaultPreload: 'intent',
+      scrollRestoration: true,
+    });
+
+    declare module '@richie-router/react' {
+      interface Register {
+        router: typeof router;
+      }
+    }
+    ```
+  </Step>
+
+  <Step title="Mount the app">
+    Render `RouterProvider` into your SPA shell.
+
+    ```tsx frontend/client.tsx
+    import { createRoot } from 'react-dom/client';
+    import { RouterProvider } from '@richie-router/react';
+    import { router } from './router';
+
+    const container = document.getElementById('app');
+    if (!container) throw new Error('Missing #app container.');
+
+    createRoot(container).render(<RouterProvider router={router} />);
+    ```
+  </Step>
+</Steps>
+
+You now have a generated, type-safe route tree. Continue with [creating a router](/content/creating-a-router) for configuration options, or add [typed search params](/content/search-params).

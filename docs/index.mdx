@@ -1,0 +1,47 @@
+---
+title: "Richie Router"
+description: "File-based, type-safe React routing for Bun and TypeScript."
+icon: "route"
+---
+
+Richie Router gives React applications generated route types, nested layouts, typed navigation, and server-resolved head tags without running frontend route modules on the backend.
+
+<CardGroup cols={2}>
+  <Card title="Start building" icon="rocket" href="/quickstart">
+    Install the packages, generate a route tree, and mount your first router.
+  </Card>
+  <Card title="Understand the architecture" icon="waypoints" href="/content/creating-a-router">
+    Learn how client routes, the shared schema, and server-safe manifests fit together.
+  </Card>
+  <Card title="Explore type safety" icon="braces" href="/content/type-safety">
+    Carry generated params and search types through links, hooks, and navigation.
+  </Card>
+  <Card title="Configure SEO" icon="search" href="/content/seo">
+    Resolve route-specific head tags while keeping the application client-rendered.
+  </Card>
+</CardGroup>
+
+## Designed around a clear boundary
+
+The backend never imports or executes frontend route modules. Route generation creates separate artifacts for each runtime:
+
+- `route-tree.gen.ts` imports route modules and powers the client router.
+- `route-manifest.gen.ts` contains server-safe route metadata.
+- `spa-routes.gen.json` is an optional framework-neutral SPA routing manifest.
+
+<Note>
+Richie Router is an SPA router. It supports server-resolved document head tags, but it does not provide React SSR or route-level data loading.
+</Note>
+
+## Packages
+
+| Package | Purpose |
+| --- | --- |
+| `@richie-router/react` | Router runtime, components, hooks, and head reconciliation |
+| `@richie-router/core` | Shared route, search, matching, and head types |
+| `@richie-router/server` | SPA request handling and server head-tag helpers |
+| `@richie-router/tooling` | Route generation plus esbuild and Vite integrations |
+
+## Next step
+
+Follow the [quickstart](/quickstart) to create a small route tree, or jump to [navigation](/content/navigation) if you already have a router configured.
